@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Create date time</h1>
+    <label for="">Username</label>
+    <input id="Username" type="text" placeholder="Enter Username" />
+    <label for="">Password</label>
+    <input id="Password" type="password" placeholder="Enter password" />
+    <button onclick="btnlog()">Login</button>
+    <script>
+     
+      function btnlog() {
+        let u = document.getElementById("Username").value;
+        let p = document.getElementById("Password").value;
+        console.log("Username:", u);
+        console.log("Password:", p);
+      }
+    </script>
+  </body>
+</html>

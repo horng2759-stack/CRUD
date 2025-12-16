@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Login</title>
+    <style>
+      * {
+        padding: 0px;
+        margin: 0px;
+        box-sizing: border-box;
+      }
+      form {
+        background-color: #061e55;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+      .container {
+        background-color: rgb(255, 255, 255);
+        width: 400px;
+        text-align: center;
+        padding: 60px 40px;
+        border-radius: 20px;
+      }
+      .profile img {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 20px;
+      }
+      .profile h3 {
+        margin-bottom: 5px;
+        color: #071e55;
+        font-size: 25px;
+        font-weight: bold;
+      }
+      .profile p {
+        color: rgb(171, 171, 171);
+        font-size: 15px;
+      }
+      .group_label label,
+      input {
+        margin-bottom: 0px;
+        display: block;
+        text-align: left;
+      }
+      .group_label input {
+        background-color: rgb(241, 239, 239);
+        width: 100%;
+        padding: 8px;
+        border: 1px solid rgb(221, 220, 220);
+        border-radius: 5px;
+      }
+      .group_label input:focus {
+        border: 1px solid #658ce8;
+        outline: none;
+        box-shadow: 0px 0px 4px #658ce8;
+      }
+      .group_label label {
+        margin-bottom: 5px;
+      }
+      .group_label_two {
+        margin-top: 20px;
+      }
+      .forgot_password {
+        text-align: right;
+        margin-bottom: 10px;
+      }
+      .forgot_password a,
+      .register a {
+        text-decoration: none;
+      }
+      .forgot_password a:hover,
+      .register a:hover {
+        text-decoration: underline;
+      }
+      .main-login {
+        padding: 8px;
+        display: flex;
+        text-align: center;
+        justify-content: center;
+        background-color: #071e55;
+        width: 100%;
+        border-radius: 5px;
+        margin-bottom: 20px;
+      }
+      .main-login:hover {
+        box-shadow: 0px 0px 5px #658ce8;
+      }
+      .btn_login button {
+        font-size: 15px;
+        font-weight: bold;
+        color: white;
+        background: none;
+        border: none;
+      }
+      .main-login img {
+        width: 15px;
+        height: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    
+      <div class="container">
+        <div class="main-label">
+          <div class="group_label_one">
+            <div class="group_label">
+              <label for="">Name</label>
+              <input id="name" type="text" placeholder="Enter name" />
+            </div>
+          </div>
+          <div class="ggroup_label_one">
+            <div class="group_label">
+              <label for="">Description</label>
+              <input id="description" type="text" placeholder="Enter description" />
+            </div>
+          </div>
+          <div class="ggroup_label_one">
+            <div class="group_label">
+              <label for="">Price</label>
+              <input id="price" type="text" placeholder="Enter price" />
+            </div>
+          </div>
+          <!-- <div class="ggroup_label_one">
+            <div class="group_label">
+              <label for="">Discount</label>
+              <input id="discount" type="text" placeholder="Enter price" />
+            </div>
+          </div> -->
+          <div class="ggroup_label_one">
+            <div class="group_label">
+              <label for="">Quantity</label>
+              <input id="qty" type="text" placeholder="Enter price" />
+            </div>
+          </div>
+        </div>
+        <br><br>
+        
+        
+            <button type="button" onclick="create()">Create</button>
+           <p id="btn"></p>
+        
+        </div>
+       
+      </div>
+   
+    <script>
+       function create() {
+
+        let E_name = document.getElementById("name").value;
+        console.log("Name:",E_name.trim());
+
+        let E_description = document.getElementById("description").value;
+        console.log("Description:", E_description.trim());
+
+     
+       
+       
+        let E_price = Number(document.getElementById("price").value);
+console.log("Price:", E_price);
+
+let E_discount = 0;
+
+if (E_price >= 1000) {
+  E_discount = 20;
+  console.log("discount = 20%");
+} else if (E_price >= 500) {
+  E_discount = 10;
+  console.log("discount = 10%");
+} else if (E_price >= 100) {
+  E_discount = 5;
+  console.log("discount = 5%");
+} else {
+  E_discount = 0;
+  console.log("discount = 0%");
+}
+
+let total = E_price - (E_price * (E_discount / 100));
+console.log("Total after discount:", total);
+
+
+        let E_qty = document.getElementById("qty").value;
+        if(E_qty==0){
+          console.log("Qty:Please enter a qty number other than 0.");
+        }else{
+           console.log("Qty:", E_qty);
+        }
+
+      }
+    </script>
+  </body>
+</html>

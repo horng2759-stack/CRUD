@@ -1,0 +1,57 @@
+<label for="">First name</label> <br />
+<input id="firstname" placeholder="Enter First name" type="text" />
+<br /><br />
+<label for="">last name</label> <br />
+<input id="lastname" placeholder="Enter last name" type="text" />
+
+<br /><br />
+<label for="gender">Gender</label>
+<br />
+<select name="gender" id="gender">
+  <optgroup label="please select gender">
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+  </optgroup>
+</select>
+<br /><br />
+<label for="">Network</label>
+<input id="network" placeholder="Enter point" type="number" /><br /><br />
+<label for="">Software</label>
+<input id="software" placeholder="Enter point" type="number" /><br /><br />
+<label for="">Cyber</label>
+<input id="cyber" placeholder="Enter point" type="number" />
+<br /><br />
+<button onclick="submit()" type="submit">Submit</button>
+
+<script>
+  function submit() {
+    const firstName = firstname.value;
+    const lastName = lastname.value;
+    const genderVal = gender.value;
+
+    const scores = [
+      Number(network.value),
+      Number(software.value),
+      Number(cyber.value),
+    ];
+
+    const total = scores.reduce((sum, s) => sum + s, 0);
+
+    let grade =
+      total >= 80
+        ? "A"
+        : total >= 70
+        ? "B"
+        : total >= 60
+        ? "C"
+        : total > 50
+        ? "D"
+        : total === 50
+        ? "E"
+        : "Fail";
+
+    console.log(firstName, lastName, genderVal);
+    console.log("Total:", total);
+    console.log("Pass:", grade);
+  }
+</script>
